@@ -387,5 +387,8 @@
         @endif
     </script>
     @stack('scripts')
+
+    {{-- Media protection: converts token images to <canvas> and hardens them. Keep last. --}}
+    <script src="{{ asset('js/admin-media-protect.js') }}"></script>
 </body>
 </html>

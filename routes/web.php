@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Ngd001FrameCategoryController;
 use App\Http\Controllers\Ngd001FrameController;
 use App\Http\Controllers\Ngd001MilestoneFrameController;
+use App\Http\Controllers\SecureMediaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -23,10 +24,18 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 
 /*
 |--------------------------------------------------------------------------
+| Secure media stream (token-addressed; no real /upload path in the page)
+|--------------------------------------------------------------------------
+| Kept outside the protect.media group so it is never rewritten itself.
+*/
+Route::middleware('auth')->get('/secure-media', [SecureMediaController::class, 'stream'])->name('secure.media');
+
+/*
+|--------------------------------------------------------------------------
 | Admin panel (auth-protected)
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth', 'app.context'])->group(function () {
+Route::middleware(['auth', 'app.context', 'protect.media'])->group(function () {
     Route::get('/', fn () => redirect()->route('dashboard'));
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
