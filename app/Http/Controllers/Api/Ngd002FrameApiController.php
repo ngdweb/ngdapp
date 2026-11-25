@@ -63,16 +63,31 @@ class Ngd002FrameApiController extends Controller
                     if (empty($thumb)) {
                         continue; // thumbnail is the frame's image
                     }
+                    $zip    = $f['zip_path'] ?? null;
+                    $front  = $f['front_image_path'] ?? null;
+                    $back   = $f['back_image_path'] ?? null;
+                    $hasZip = (int) ($f['has_zip'] ?? 1); // old records were zip-based
+
                     $allFrames[] = [
-                        'sort'               => $f['frame_index'] ?? 0,
-                        'thumbnail_full_url' => $this->enc($up . "frame/{$name}/frame_thumbnail/" . basename($thumb)),
+                        'sort'                 => $f['frame_index'] ?? 0,
+                        'has_zip'              => $hasZip,
+                        'thumbnail_full_url'   => $this->enc($up . "frame/{$name}/frame_thumbnail/" . basename($thumb)),
+                        'zip_full_url'         => ($hasZip && $zip) ? $this->enc($up . "frame/{$name}/frame_zip/" . basename($zip)) : null,
+                        'front_image_full_url' => (! $hasZip && $front) ? $this->enc($up . "frame/{$name}/frame_front/" . basename($front)) : null,
+                        'back_image_full_url'  => (! $hasZip && $back) ? $this->enc($up . "frame/{$name}/frame_back/" . basename($back)) : null,
+                        'is_paid'              => (int) ($f['is_paid'] ?? 0),
                     ];
                 }
             }
             usort($allFrames, fn ($a, $b) => $b['sort'] <=> $a['sort']); // descending
 
             $category->frames = array_values(array_map(fn ($i) => [
-                'thumbnail_full_url' => $i['thumbnail_full_url'],
+                'has_zip'              => $i['has_zip'],
+                'thumbnail_full_url'   => $i['thumbnail_full_url'],
+                'zip_full_url'         => $i['zip_full_url'],
+                'front_image_full_url' => $i['front_image_full_url'],
+                'back_image_full_url'  => $i['back_image_full_url'],
+                'is_paid'              => $i['is_paid'],
             ], array_slice($allFrames, 0, 5)));
 
             return $category;
