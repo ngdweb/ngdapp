@@ -107,10 +107,10 @@
                                 <input type="hidden" name="keep_back_paths[e{{ $k }}]" value="{{ $f['back_image_path'] ?? '' }}">
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label small text-muted">Thumbnail (.webp) <span class="text-danger">*</span></label>
+                                <label class="form-label small text-muted">Thumbnail <span class="text-danger">*</span></label>
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="{{ !empty($f['thumbnail_path']) ? $frameImgUrl($catName, $f, 'thumb') : '' }}" class="preview-thumb thumb-preview {{ !empty($f['thumbnail_path']) ? '' : 'd-none' }}" style="width:46px;height:46px;flex:0 0 auto" alt="" loading="lazy">
-                                    <input type="file" name="keep_thumbnails[e{{ $k }}]" class="form-control form-control-sm input-thumb" accept="image/webp">
+                                    <input type="file" name="keep_thumbnails[e{{ $k }}]" class="form-control form-control-sm input-thumb" accept="image/*">
                                 </div>
                             </div>
                             <div class="col-md-auto">
@@ -131,17 +131,17 @@
                                 <div class="asset-images {{ $hasZip ? 'd-none' : '' }}">
                                     <div class="row g-2">
                                         <div class="col-6">
-                                            <label class="form-label small text-muted">Front (.webp/.png)</label>
+                                            <label class="form-label small text-muted">Front</label>
                                             <div class="d-flex align-items-center gap-2">
                                                 <img src="{{ !empty($f['front_image_path']) ? $frameImgUrl($catName, $f, 'front') : '' }}" class="preview-front thumb-preview {{ !empty($f['front_image_path']) ? '' : 'd-none' }}" style="width:40px;height:40px;flex:0 0 auto" alt="">
-                                                <input type="file" name="keep_fronts[e{{ $k }}]" class="form-control form-control-sm input-front" accept="image/webp,image/png">
+                                                <input type="file" name="keep_fronts[e{{ $k }}]" class="form-control form-control-sm input-front" accept="image/*">
                                             </div>
                                         </div>
                                         <div class="col-6">
-                                            <label class="form-label small text-muted">Back (.webp/.png)</label>
+                                            <label class="form-label small text-muted">Back</label>
                                             <div class="d-flex align-items-center gap-2">
                                                 <img src="{{ !empty($f['back_image_path']) ? $frameImgUrl($catName, $f, 'back') : '' }}" class="preview-back thumb-preview {{ !empty($f['back_image_path']) ? '' : 'd-none' }}" style="width:40px;height:40px;flex:0 0 auto" alt="">
-                                                <input type="file" name="keep_backs[e{{ $k }}]" class="form-control form-control-sm input-back" accept="image/webp,image/png">
+                                                <input type="file" name="keep_backs[e{{ $k }}]" class="form-control form-control-sm input-back" accept="image/*">
                                             </div>
                                         </div>
                                     </div>
@@ -198,10 +198,10 @@
                     <span class="badge-pill badge-soft-success">New</span>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small text-muted">Thumbnail (.webp) <span class="text-danger">*</span></label>
+                    <label class="form-label small text-muted">Thumbnail <span class="text-danger">*</span></label>
                     <div class="d-flex align-items-center gap-2">
                         <img src="" class="preview-thumb thumb-preview d-none" style="width:46px;height:46px;flex:0 0 auto" alt="">
-                        <input type="file" name="new_thumbnails[${key}]" class="form-control form-control-sm input-thumb" accept="image/webp" required>
+                        <input type="file" name="new_thumbnails[${key}]" class="form-control form-control-sm input-thumb" accept="image/*" required>
                     </div>
                 </div>
                 <div class="col-md-auto">
@@ -219,17 +219,17 @@
                     <div class="asset-images d-none">
                         <div class="row g-2">
                             <div class="col-6">
-                                <label class="form-label small text-muted">Front (.webp/.png)</label>
+                                <label class="form-label small text-muted">Front</label>
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="" class="preview-front thumb-preview d-none" style="width:40px;height:40px;flex:0 0 auto" alt="">
-                                    <input type="file" name="new_fronts[${key}]" class="form-control form-control-sm input-front" accept="image/webp,image/png">
+                                    <input type="file" name="new_fronts[${key}]" class="form-control form-control-sm input-front" accept="image/*">
                                 </div>
                             </div>
                             <div class="col-6">
-                                <label class="form-label small text-muted">Back (.webp/.png)</label>
+                                <label class="form-label small text-muted">Back</label>
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="" class="preview-back thumb-preview d-none" style="width:40px;height:40px;flex:0 0 auto" alt="">
-                                    <input type="file" name="new_backs[${key}]" class="form-control form-control-sm input-back" accept="image/webp,image/png">
+                                    <input type="file" name="new_backs[${key}]" class="form-control form-control-sm input-back" accept="image/*">
                                 </div>
                             </div>
                         </div>

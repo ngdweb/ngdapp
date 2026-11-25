@@ -269,10 +269,10 @@ class Ngd002FrameController extends Controller
             'category_id'      => ['required', 'exists:' . Ngd002FrameCategory::tableName() . ',id', 'unique:' . Ngd002Frame::tableName() . ',category_id'],
             'frame_order'      => ['required', 'string'],
             'new_thumbnails'   => ['required', 'array', 'min:1'],
-            'new_thumbnails.*' => ['required', 'image', 'mimes:webp', 'max:20048'],
+            'new_thumbnails.*' => ['required', 'image', 'max:20048'],
             'new_zips.*'       => ['nullable', 'file', 'mimes:zip', 'max:51200'],
-            'new_fronts.*'     => ['nullable', 'image', 'mimes:webp,png', 'max:20048'],
-            'new_backs.*'      => ['nullable', 'image', 'mimes:webp,png', 'max:20048'],
+            'new_fronts.*'     => ['nullable', 'image', 'max:20048'],
+            'new_backs.*'      => ['nullable', 'image', 'max:20048'],
         ], [
             'category_id.unique'   => 'A frame record for this category already exists.',
             'new_thumbnails.required' => 'Add at least one frame (thumbnail).',
@@ -320,14 +320,14 @@ class Ngd002FrameController extends Controller
         $request->validate([
             'category_id'       => ['required', 'exists:' . Ngd002FrameCategory::tableName() . ',id', 'unique:' . Ngd002Frame::tableName() . ',category_id,' . $id . ',id'],
             'frame_order'       => ['required', 'string'],
-            'keep_thumbnails.*' => ['nullable', 'image', 'mimes:webp', 'max:20048'],
+            'keep_thumbnails.*' => ['nullable', 'image', 'max:20048'],
             'keep_zips.*'       => ['nullable', 'file', 'mimes:zip', 'max:51200'],
-            'keep_fronts.*'     => ['nullable', 'image', 'mimes:webp,png', 'max:20048'],
-            'keep_backs.*'      => ['nullable', 'image', 'mimes:webp,png', 'max:20048'],
-            'new_thumbnails.*'  => ['nullable', 'image', 'mimes:webp', 'max:20048'],
+            'keep_fronts.*'     => ['nullable', 'image', 'max:20048'],
+            'keep_backs.*'      => ['nullable', 'image', 'max:20048'],
+            'new_thumbnails.*'  => ['nullable', 'image', 'max:20048'],
             'new_zips.*'        => ['nullable', 'file', 'mimes:zip', 'max:51200'],
-            'new_fronts.*'      => ['nullable', 'image', 'mimes:webp,png', 'max:20048'],
-            'new_backs.*'       => ['nullable', 'image', 'mimes:webp,png', 'max:20048'],
+            'new_fronts.*'      => ['nullable', 'image', 'max:20048'],
+            'new_backs.*'       => ['nullable', 'image', 'max:20048'],
         ], ['category_id.unique' => 'A frame record for this category already exists.']);
 
         $oldCategory = $frame->category;
