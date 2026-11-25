@@ -321,8 +321,19 @@
         const form = this;
         const btn = form.querySelector('button[type="submit"]');
         window.setBtnLoading(btn, true);
+
+        // Drop empty file inputs so they don't count toward the server's
+        // max_file_uploads / max_input_vars limits. With many rows (each has
+        // thumbnail + zip + front + back inputs) the empty ones would otherwise
+        // bloat the request and the server would silently drop the extra rows.
+        const emptyFileInputs = Array.from(form.querySelectorAll('input[type="file"]'))
+            .filter(fi => !fi.files || fi.files.length === 0);
+        emptyFileInputs.forEach(fi => fi.disabled = true);
+        const formData = new FormData(form);
+        emptyFileInputs.forEach(fi => fi.disabled = false); // FormData already snapshotted
+
         $.ajax({
-            url: form.action, method: 'POST', data: new FormData(form),
+            url: form.action, method: 'POST', data: formData,
             processData: false, contentType: false,
             headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
             success: function (res) {

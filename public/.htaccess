@@ -23,3 +23,29 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# ---------------------------------------------------------------------------
+# PHP limits for the bulk frame builder: saving many frames at once sends many
+# form + file fields in one request. With the stock limits (max_file_uploads 20,
+# max_input_vars 1000) PHP silently drops the extra rows, so only some save.
+# Guarded by IfModule so non–mod_php SAPIs (FastCGI/PHP-FPM) skip these instead
+# of erroring — those read public/.user.ini instead.
+# ---------------------------------------------------------------------------
+<IfModule mod_php.c>
+    php_value max_input_vars 20000
+    php_value max_file_uploads 500
+    php_value post_max_size 256M
+    php_value upload_max_filesize 128M
+</IfModule>
+<IfModule mod_php7.c>
+    php_value max_input_vars 20000
+    php_value max_file_uploads 500
+    php_value post_max_size 256M
+    php_value upload_max_filesize 128M
+</IfModule>
+<IfModule mod_php5.c>
+    php_value max_input_vars 20000
+    php_value max_file_uploads 500
+    php_value post_max_size 256M
+    php_value upload_max_filesize 128M
+</IfModule>
