@@ -7,6 +7,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Ngd001FrameCategoryController;
 use App\Http\Controllers\Ngd001FrameController;
 use App\Http\Controllers\Ngd001MilestoneFrameController;
+use App\Http\Controllers\Ngd002FrameCategoryController;
+use App\Http\Controllers\Ngd002FrameController;
 use App\Http\Controllers\SecureMediaController;
 use Illuminate\Support\Facades\Route;
 
@@ -48,7 +50,7 @@ Route::middleware(['auth', 'app.context', 'protect.media'])->group(function () {
     });
 
     // Frame Categories
-    Route::prefix('frame-categories')->name('frame-categories.')->group(function () {
+    Route::prefix('frame-categories')->name('frame-categories.')->middleware('app.module:ngd001')->group(function () {
         Route::get('/', [Ngd001FrameCategoryController::class, 'index'])->name('index');
         Route::post('/order', [Ngd001FrameCategoryController::class, 'updateOrder'])->name('order');
         Route::post('/', [Ngd001FrameCategoryController::class, 'store'])->name('store');
@@ -58,7 +60,7 @@ Route::middleware(['auth', 'app.context', 'protect.media'])->group(function () {
     });
 
     // Frames (the "frame builder")
-    Route::prefix('frames')->name('frames.')->group(function () {
+    Route::prefix('frames')->name('frames.')->middleware('app.module:ngd001')->group(function () {
         Route::get('/', [Ngd001FrameController::class, 'index'])->name('index');
         Route::get('/create', [Ngd001FrameController::class, 'create'])->name('create');
         Route::post('/', [Ngd001FrameController::class, 'store'])->name('store');
@@ -70,7 +72,7 @@ Route::middleware(['auth', 'app.context', 'protect.media'])->group(function () {
     });
 
     // Milestone Frames (gender + month)
-    Route::prefix('milestone-frames')->name('milestone-frames.')->group(function () {
+    Route::prefix('milestone-frames')->name('milestone-frames.')->middleware('app.module:ngd001')->group(function () {
         Route::get('/', [Ngd001MilestoneFrameController::class, 'index'])->name('index');
         Route::get('/create', [Ngd001MilestoneFrameController::class, 'create'])->name('create');
         Route::post('/', [Ngd001MilestoneFrameController::class, 'store'])->name('store');
@@ -79,6 +81,33 @@ Route::middleware(['auth', 'app.context', 'protect.media'])->group(function () {
         Route::get('/{id}/edit', [Ngd001MilestoneFrameController::class, 'edit'])->name('edit');
         Route::put('/{id}', [Ngd001MilestoneFrameController::class, 'update'])->name('update');
         Route::delete('/{id}', [Ngd001MilestoneFrameController::class, 'destroy'])->name('destroy');
+    });
+
+    /*
+    |----------------------------------------------------------------------
+    | NGD002 Module
+    |----------------------------------------------------------------------
+    */
+    // NGD002 Frame Categories
+    Route::prefix('ngd002/frame-categories')->name('ngd002.frame-categories.')->middleware('app.module:ngd002')->group(function () {
+        Route::get('/', [Ngd002FrameCategoryController::class, 'index'])->name('index');
+        Route::post('/order', [Ngd002FrameCategoryController::class, 'updateOrder'])->name('order');
+        Route::post('/', [Ngd002FrameCategoryController::class, 'store'])->name('store');
+        Route::put('/{id}', [Ngd002FrameCategoryController::class, 'update'])->name('update');
+        Route::delete('/{id}', [Ngd002FrameCategoryController::class, 'destroy'])->name('destroy');
+        Route::post('/{id}/toggle-status', [Ngd002FrameCategoryController::class, 'toggleStatus'])->name('toggle-status');
+    });
+
+    // NGD002 Frames
+    Route::prefix('ngd002/frames')->name('ngd002.frames.')->middleware('app.module:ngd002')->group(function () {
+        Route::get('/', [Ngd002FrameController::class, 'index'])->name('index');
+        Route::get('/create', [Ngd002FrameController::class, 'create'])->name('create');
+        Route::post('/', [Ngd002FrameController::class, 'store'])->name('store');
+        Route::post('/order', [Ngd002FrameController::class, 'updateOrder'])->name('order');
+        Route::get('/category/{id}/frames', [Ngd002FrameController::class, 'categoryFrames'])->name('category-frames');
+        Route::get('/{id}/edit', [Ngd002FrameController::class, 'edit'])->name('edit');
+        Route::put('/{id}', [Ngd002FrameController::class, 'update'])->name('update');
+        Route::delete('/{id}', [Ngd002FrameController::class, 'destroy'])->name('destroy');
     });
 
     // API documentation

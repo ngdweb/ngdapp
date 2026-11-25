@@ -11,41 +11,68 @@ class ApiDocController extends Controller
         $app  = AppContext::code() ?: 'ngd001';
         $base = rtrim(url('/'), '/') . '/api/' . $app;
 
+        // Each app documents only the endpoints it actually exposes.
+        // ngd002 has no milestone module, so only its two real APIs are listed.
+        if ($app === 'ngd002') {
+            $endpoints = [
+                [
+                    'no'          => 1,
+                    'title'       => 'Get Category',
+                    'method'      => 'GET',
+                    'url'         => $base . '/v1/getCategory',
+                    'params'      => [],
+                    'description' => 'Returns every active category that has frames, in descending (newest-first) order, each with its image URL and up to 5 preview frames.',
+                ],
+                [
+                    'no'          => 2,
+                    'title'       => 'Get Frames By Category Id',
+                    'method'      => 'POST',
+                    'url'         => $base . '/v1/getFramesByCategoryId',
+                    'params'      => [
+                        ['name' => 'category_id', 'required' => true],
+                    ],
+                    'description' => 'Returns the category\'s shown frames in descending order, each with a thumbnail URL, the paid/free flag, and either a zip URL (has_zip = 1, front/back blank) or front &amp; back image URLs (has_zip = 0, zip blank).',
+                ],
+            ];
+        } else {
+            $endpoints = [
+                [
+                    'no'          => 1,
+                    'title'       => 'Get Frame Categories',
+                    'method'      => 'GET',
+                    'url'         => $base . '/v1/getFrameCategories',
+                    'params'      => [],
+                    'description' => 'Returns every active category that has frames, newest first, each with its first 5 frames (ordered by frame_index).',
+                ],
+                [
+                    'no'          => 2,
+                    'title'       => 'Get Frames By Category Id',
+                    'method'      => 'POST',
+                    'url'         => $base . '/v1/getFramesByCategoryId',
+                    'params'      => [
+                        ['name' => 'category_id', 'required' => true],
+                    ],
+                    'description' => 'Returns all frames of the given category, ordered by frame_index, split into parallel "frame" and "thumbnail" URL arrays.',
+                ],
+                [
+                    'no'          => 3,
+                    'title'       => 'Get Monthly Frames (Milestone)',
+                    'method'      => 'POST',
+                    'url'         => $base . '/v1/getMonthlyFrameByCategoryId',
+                    'params'      => [
+                        ['name' => 'category_id', 'required' => true],
+                    ],
+                    'description' => 'Milestone frames for one gender (category_id = 1 Boy Month Collection, 2 Girl Month Collection), grouped month-wise with parallel "frame" and "thumbnail" arrays per month.',
+                ],
+            ];
+        }
+
         // API documentation grouped into sections (matches the card layout).
         $groups = [
             [
                 'label' => 'v1',
                 'badge' => 'primary',
-                'endpoints' => [
-                    [
-                        'no'          => 1,
-                        'title'       => 'Get Frame Categories',
-                        'method'      => 'GET',
-                        'url'         => $base . '/v1/getFrameCategories',
-                        'params'      => [],
-                        'description' => 'Returns every active category that has frames, newest first, each with its first 5 frames (ordered by frame_index).',
-                    ],
-                    [
-                        'no'          => 2,
-                        'title'       => 'Get Frames By Category Id',
-                        'method'      => 'POST',
-                        'url'         => $base . '/v1/getFramesByCategoryId',
-                        'params'      => [
-                            ['name' => 'category_id', 'required' => true],
-                        ],
-                        'description' => 'Returns all frames of the given category, ordered by frame_index, split into parallel "frame" and "thumbnail" URL arrays.',
-                    ],
-                    [
-                        'no'          => 3,
-                        'title'       => 'Get Monthly Frames (Milestone)',
-                        'method'      => 'POST',
-                        'url'         => $base . '/v1/getMonthlyFrameByCategoryId',
-                        'params'      => [
-                            ['name' => 'category_id', 'required' => true],
-                        ],
-                        'description' => 'Milestone frames for one gender (category_id = 1 Boy Month Collection, 2 Girl Month Collection), grouped month-wise with parallel "frame" and "thumbnail" arrays per month.',
-                    ],
-                ],
+                'endpoints' => $endpoints,
             ],
         ];
 

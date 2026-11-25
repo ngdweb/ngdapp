@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Ngd001FrameApiController;
 use App\Http\Controllers\Api\Ngd001MilestoneFrameApiController;
+use App\Http\Controllers\Api\Ngd002FrameApiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -11,6 +12,16 @@ use Illuminate\Support\Facades\Route;
 | Base: /api/{app}/v1/...   e.g. /api/ngd001/v1/getFrameCategories
 | Send: Authorization: Bearer <API_TOKEN>
 */
+
+/*
+| NGD002 — registered before the {app} wildcard so these literal routes win.
+| GET  /api/ngd002/v1/getCategory
+| POST /api/ngd002/v1/getFramesByCategoryId   body: { category_id }
+*/
+Route::prefix('ngd002')->middleware(['auth.apitoken'])->group(function () {
+    Route::get('/v1/getCategory', [Ngd002FrameApiController::class, 'getCategory']);
+    Route::post('/v1/getFramesByCategoryId', [Ngd002FrameApiController::class, 'getFramesByCategoryId']);
+});
 
 Route::prefix('{app}')->middleware(['app.route', 'auth.apitoken'])->group(function () {
     Route::get('/v1/getFrameCategories', [Ngd001FrameApiController::class, 'getFrameCategories']);

@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'app.context'    => \App\Http\Middleware\SetAppContext::class,
             'app.route'      => \App\Http\Middleware\SetAppFromRoute::class,
             'protect.media'  => \App\Http\Middleware\ProtectAdminMediaUrls::class,
+            'app.module'     => \App\Http\Middleware\EnsureAppModule::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

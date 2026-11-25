@@ -4,7 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" href="{{ asset('images/ngd-logo.png') }}" type="image/png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/ngd-logo.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/ngd-logo.png') }}">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/ngd-logo.png') }}">
     <title>@yield('title', 'Dashboard') · NGD Admin</title>
 
     {{-- Set theme + sidebar state before paint to avoid flash --}}
@@ -223,16 +226,28 @@
                     <i class="bi bi-grid-3x3-gap-fill"></i> <span class="label">Apps</span>
                 </a>
             @endif
-            <span class="nav-section">Frames Module</span>
-            <a class="nav-link {{ request()->routeIs('frame-categories.*') ? 'active' : '' }}" href="{{ route('frame-categories.index') }}" title="Frame Categories">
-                <i class="bi bi-collection-fill"></i> <span class="label">Frame Categories</span>
-            </a>
-            <a class="nav-link {{ request()->routeIs('frames.*') ? 'active' : '' }}" href="{{ route('frames.index') }}" title="Frames">
-                <i class="bi bi-images"></i> <span class="label">Frames</span>
-            </a>
-            <a class="nav-link {{ request()->routeIs('milestone-frames.*') ? 'active' : '' }}" href="{{ route('milestone-frames.index') }}" title="Milestone Frames">
-                <i class="bi bi-calendar-heart"></i> <span class="label">Milestone Frames</span>
-            </a>
+            @php $currentApp = $appCode ?? 'ngd001'; @endphp
+            @if($currentApp === 'ngd001')
+                <span class="nav-section">Frames Module</span>
+                <a class="nav-link {{ request()->routeIs('frame-categories.*') ? 'active' : '' }}" href="{{ route('frame-categories.index') }}" title="Frame Categories">
+                    <i class="bi bi-collection-fill"></i> <span class="label">Frame Categories</span>
+                </a>
+                <a class="nav-link {{ request()->routeIs('frames.*') ? 'active' : '' }}" href="{{ route('frames.index') }}" title="Frames">
+                    <i class="bi bi-images"></i> <span class="label">Frames</span>
+                </a>
+                <a class="nav-link {{ request()->routeIs('milestone-frames.*') ? 'active' : '' }}" href="{{ route('milestone-frames.index') }}" title="Milestone Frames">
+                    <i class="bi bi-calendar-heart"></i> <span class="label">Milestone Frames</span>
+                </a>
+            @endif
+            @if($currentApp === 'ngd002')
+                <span class="nav-section">NGD002 Module</span>
+                <a class="nav-link {{ request()->routeIs('ngd002.frame-categories.*') ? 'active' : '' }}" href="{{ route('ngd002.frame-categories.index') }}" title="NGD002 Frame Categories">
+                    <i class="bi bi-collection-fill"></i> <span class="label">Frame Categories</span>
+                </a>
+                <a class="nav-link {{ request()->routeIs('ngd002.frames.*') ? 'active' : '' }}" href="{{ route('ngd002.frames.index') }}" title="NGD002 Frames">
+                    <i class="bi bi-images"></i> <span class="label">Frames</span>
+                </a>
+            @endif
             <span class="nav-section">API</span>
             <a class="nav-link {{ request()->routeIs('api-docs') ? 'active' : '' }}" href="{{ route('api-docs') }}" title="API URL">
                 <i class="bi bi-braces"></i> <span class="label">API URL</span>

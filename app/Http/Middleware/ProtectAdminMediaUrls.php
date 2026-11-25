@@ -17,8 +17,12 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class ProtectAdminMediaUrls
 {
-    /** Short-lived token for images (they load immediately on render). */
-    private const SHORT_TTL = 30;
+    /**
+     * Token lifetime for images. Long enough to survive the page sitting open,
+     * the client-side canvas re-fetch, and AJAX table reloads — short tokens
+     * (e.g. 30s) make images 404 the moment any of those lands late.
+     */
+    private const SHORT_TTL = 600;
 
     /** Longer token for click-to-open media (opened after the page settles). */
     private const LONG_TTL = 3600;
