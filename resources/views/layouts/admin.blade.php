@@ -97,6 +97,32 @@
         .sidebar .nav-link i { font-size:1.12rem; width:22px; text-align:center; flex-shrink:0; }
         .sidebar .nav-link:hover { background:var(--sidebar-hover); color:var(--sidebar-strong); }
         .sidebar .nav-link.active { background:linear-gradient(135deg,var(--brand),var(--brand-600)); color:#fff; box-shadow:0 6px 16px rgba(79,70,229,.4); }
+
+        /* ---------- Collapsible module groups (dropdown) ---------- */
+        .sidebar .nav-group-toggle {
+            color:var(--sidebar-ink); margin:1px 12px; padding:10px 12px; border-radius:9px;
+            display:flex; align-items:center; gap:12px; font-size:.92rem; font-weight:500;
+            width:calc(100% - 24px); background:none; border:none; text-align:left; cursor:pointer;
+            transition:background .15s,color .15s; white-space:nowrap;
+        }
+        .sidebar .nav-group-toggle i { font-size:1.12rem; width:22px; text-align:center; flex-shrink:0; }
+        .sidebar .nav-group-toggle:hover { background:var(--sidebar-hover); color:var(--sidebar-strong); }
+        .sidebar .nav-group-toggle .label { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+        .sidebar .nav-group-toggle .chev { margin-left:auto; width:auto; flex-shrink:0; font-size:.8rem; transition:transform .2s; }
+        .sidebar .nav-sublink .label { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+        .sidebar .nav-group.open > .nav-group-toggle { color:var(--sidebar-strong); }
+        .sidebar .nav-group.open > .nav-group-toggle .chev { transform:rotate(90deg); }
+        .sidebar .nav-group-menu { display:none; margin:2px 0 4px; }
+        .sidebar .nav-group.open > .nav-group-menu { display:block; }
+        .sidebar .nav-sublink {
+            color:var(--sidebar-ink); margin:1px 12px; padding:8px 12px 8px 42px; border-radius:9px;
+            display:flex; align-items:center; gap:10px; font-size:.9rem; font-weight:500; text-decoration:none;
+            transition:background .15s,color .15s; white-space:nowrap;
+        }
+        .sidebar .nav-sublink i { font-size:1rem; width:20px; text-align:center; flex-shrink:0; }
+        .sidebar .nav-sublink:hover { background:var(--sidebar-hover); color:var(--sidebar-strong); }
+        .sidebar .nav-sublink.active { background:linear-gradient(135deg,var(--brand),var(--brand-600)); color:#fff; box-shadow:0 6px 16px rgba(79,70,229,.4); }
+
         .sidebar .side-foot { margin-top:auto; padding:14px 18px; border-top:1px solid var(--sidebar-line); }
         .sidebar .side-foot .u { display:flex; align-items:center; gap:10px; }
         .sidebar .side-foot .avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--brand),var(--brand-600)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; flex-shrink:0; }
@@ -113,6 +139,13 @@
         html.sidebar-collapsed .sidebar .nav-section,
         html.sidebar-collapsed .sidebar .side-foot .u .txt { display:none; }
         html.sidebar-collapsed .sidebar .side-foot { display:flex; justify-content:center; }
+        /* Collapsed groups: show sub-icons, hide text + chevron */
+        html.sidebar-collapsed .sidebar .nav-group-toggle { justify-content:center; margin:1px 10px; padding:11px 0; }
+        html.sidebar-collapsed .sidebar .nav-group-toggle .label,
+        html.sidebar-collapsed .sidebar .nav-group-toggle .chev,
+        html.sidebar-collapsed .sidebar .nav-sublink .label { display:none; }
+        html.sidebar-collapsed .sidebar .nav-group-menu { display:block; }
+        html.sidebar-collapsed .sidebar .nav-sublink { justify-content:center; margin:1px 10px; padding:11px 0; }
 
         /* ---------- Main ---------- */
         .main { margin-left:var(--sidebar-w); min-height:100vh; display:flex; flex-direction:column; transition:margin-left .22s ease; }
@@ -200,6 +233,13 @@
             html.sidebar-collapsed .sidebar .nav-link .label,
             html.sidebar-collapsed .sidebar .nav-section,
             html.sidebar-collapsed .sidebar .side-foot .u .txt { display:revert; }
+            html.sidebar-collapsed .sidebar .nav-group-toggle { justify-content:flex-start; margin:1px 12px; padding:10px 12px; }
+            html.sidebar-collapsed .sidebar .nav-sublink { justify-content:flex-start; margin:1px 12px; padding:8px 12px 8px 42px; }
+            html.sidebar-collapsed .sidebar .nav-group-toggle .label,
+            html.sidebar-collapsed .sidebar .nav-group-toggle .chev,
+            html.sidebar-collapsed .sidebar .nav-sublink .label { display:revert; }
+            html.sidebar-collapsed .sidebar .nav-group-menu { display:none; }
+            html.sidebar-collapsed .sidebar .nav-group.open > .nav-group-menu { display:block; }
             .sidebar-backdrop.show { display:block; position:fixed; inset:0; background:rgba(2,6,23,.5); z-index:1035; }
         }
         @stack('styles')
@@ -241,15 +281,47 @@
             @endif
             @if($currentApp === 'ngd002')
                 <span class="nav-section">NGD002 Module</span>
-                <a class="nav-link {{ request()->routeIs('ngd002.frame-categories.*') ? 'active' : '' }}" href="{{ route('ngd002.frame-categories.index') }}" title="NGD002 Frame Categories">
-                    <i class="bi bi-collection-fill"></i> <span class="label">Frame Categories</span>
-                </a>
-                <a class="nav-link {{ request()->routeIs('ngd002.frames.*') ? 'active' : '' }}" href="{{ route('ngd002.frames.index') }}" title="NGD002 Frames">
-                    <i class="bi bi-images"></i> <span class="label">Frames</span>
-                </a>
+                @php
+                    $framesOpen  = request()->routeIs('ngd002.frame-categories.*') || request()->routeIs('ngd002.frames.*');
+                    $collageOpen = request()->routeIs('ngd002.collage-frame-categories.*') || request()->routeIs('ngd002.collage-frames.*');
+                @endphp
+
+                {{-- Frame module (dropdown) --}}
+                <div class="nav-group {{ $framesOpen ? 'open' : '' }}">
+                    <button type="button" class="nav-group-toggle" title="Frame Module">
+                        <i class="bi bi-images"></i> <span class="label">Frame Module</span>
+                        <i class="bi bi-chevron-right chev"></i>
+                    </button>
+                    <div class="nav-group-menu">
+                        <a class="nav-sublink {{ request()->routeIs('ngd002.frame-categories.*') ? 'active' : '' }}" href="{{ route('ngd002.frame-categories.index') }}" title="Frame Categories">
+                            <i class="bi bi-collection-fill"></i> <span class="label">Categories</span>
+                        </a>
+                        <a class="nav-sublink {{ request()->routeIs('ngd002.frames.*') ? 'active' : '' }}" href="{{ route('ngd002.frames.index') }}" title="Frames">
+                            <i class="bi bi-image"></i> <span class="label">Frames</span>
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Greetings (single page) --}}
                 <a class="nav-link {{ request()->routeIs('ngd002.greetings.*') ? 'active' : '' }}" href="{{ route('ngd002.greetings.index') }}" title="NGD002 Greetings">
                     <i class="bi bi-card-image"></i> <span class="label">Greetings</span>
                 </a>
+
+                {{-- Collage Frame module (dropdown) --}}
+                <div class="nav-group {{ $collageOpen ? 'open' : '' }}">
+                    <button type="button" class="nav-group-toggle" title="Collage Frame Module">
+                        <i class="bi bi-grid-3x3-gap-fill"></i> <span class="label">Collage Module</span>
+                        <i class="bi bi-chevron-right chev"></i>
+                    </button>
+                    <div class="nav-group-menu">
+                        <a class="nav-sublink {{ request()->routeIs('ngd002.collage-frame-categories.*') ? 'active' : '' }}" href="{{ route('ngd002.collage-frame-categories.index') }}" title="Collage Frame Categories">
+                            <i class="bi bi-collection"></i> <span class="label">Categories</span>
+                        </a>
+                        <a class="nav-sublink {{ request()->routeIs('ngd002.collage-frames.*') ? 'active' : '' }}" href="{{ route('ngd002.collage-frames.index') }}" title="Collage Frames">
+                            <i class="bi bi-grid-3x3-gap"></i> <span class="label">Frames</span>
+                        </a>
+                    </div>
+                </div>
             @endif
             <span class="nav-section">API</span>
             <a class="nav-link {{ request()->routeIs('api-docs') ? 'active' : '' }}" href="{{ route('api-docs') }}" title="API URL">
@@ -387,6 +459,21 @@
                 }
             });
             bd.addEventListener('click', () => { sb.classList.remove('open'); bd.classList.remove('show'); });
+        })();
+
+        // ----- Sidebar collapsible module groups (dropdown) -----
+        (function () {
+            document.querySelectorAll('.sidebar .nav-group-toggle').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const root = document.documentElement;
+                    // In collapsed desktop mode sub-icons are already shown; expand first.
+                    if (root.classList.contains('sidebar-collapsed') && window.matchMedia('(min-width: 992px)').matches) {
+                        root.classList.remove('sidebar-collapsed');
+                        try { localStorage.setItem('sidebarCollapsed', '0'); } catch (e) {}
+                    }
+                    btn.closest('.nav-group').classList.toggle('open');
+                });
+            });
         })();
 
         // Super-admin: switch the active app.

@@ -8,6 +8,8 @@ use App\Http\Controllers\Ngd001FrameCategoryController;
 use App\Http\Controllers\Ngd001FrameController;
 use App\Http\Controllers\Ngd001MilestoneFrameController;
 use App\Http\Controllers\Ngd002FrameCategoryController;
+use App\Http\Controllers\Ngd002CollageFrameCategoryController;
+use App\Http\Controllers\Ngd002CollageFrameController;
 use App\Http\Controllers\Ngd002FrameController;
 use App\Http\Controllers\Ngd002GreetingController;
 use App\Http\Controllers\SecureMediaController;
@@ -109,6 +111,28 @@ Route::middleware(['auth', 'app.context', 'protect.media'])->group(function () {
         Route::get('/{id}/edit', [Ngd002FrameController::class, 'edit'])->name('edit');
         Route::put('/{id}', [Ngd002FrameController::class, 'update'])->name('update');
         Route::delete('/{id}', [Ngd002FrameController::class, 'destroy'])->name('destroy');
+    });
+
+    // NGD002 Collage Frame Categories
+    Route::prefix('ngd002/collage-frame-categories')->name('ngd002.collage-frame-categories.')->middleware('app.module:ngd002')->group(function () {
+        Route::get('/', [Ngd002CollageFrameCategoryController::class, 'index'])->name('index');
+        Route::post('/order', [Ngd002CollageFrameCategoryController::class, 'updateOrder'])->name('order');
+        Route::post('/', [Ngd002CollageFrameCategoryController::class, 'store'])->name('store');
+        Route::put('/{id}', [Ngd002CollageFrameCategoryController::class, 'update'])->name('update');
+        Route::delete('/{id}', [Ngd002CollageFrameCategoryController::class, 'destroy'])->name('destroy');
+        Route::post('/{id}/toggle-status', [Ngd002CollageFrameCategoryController::class, 'toggleStatus'])->name('toggle-status');
+    });
+
+    // NGD002 Collage Frames
+    Route::prefix('ngd002/collage-frames')->name('ngd002.collage-frames.')->middleware('app.module:ngd002')->group(function () {
+        Route::get('/', [Ngd002CollageFrameController::class, 'index'])->name('index');
+        Route::get('/create', [Ngd002CollageFrameController::class, 'create'])->name('create');
+        Route::post('/', [Ngd002CollageFrameController::class, 'store'])->name('store');
+        Route::post('/order', [Ngd002CollageFrameController::class, 'updateOrder'])->name('order');
+        Route::get('/category/{id}/frames', [Ngd002CollageFrameController::class, 'categoryFrames'])->name('category-frames');
+        Route::get('/{id}/edit', [Ngd002CollageFrameController::class, 'edit'])->name('edit');
+        Route::put('/{id}', [Ngd002CollageFrameController::class, 'update'])->name('update');
+        Route::delete('/{id}', [Ngd002CollageFrameController::class, 'destroy'])->name('destroy');
     });
 
     // NGD002 Greetings (flat webp gallery)

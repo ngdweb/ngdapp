@@ -41,6 +41,24 @@ class ApiDocController extends Controller
                     'params'      => [],
                     'description' => 'Returns every shown greeting image (webp), newest / last-edited first, each with its full image URL.',
                 ],
+                [
+                    'no'          => 4,
+                    'title'       => 'Get Frame Category (Collage)',
+                    'method'      => 'GET',
+                    'url'         => $base . '/v1/get_frame_category',
+                    'params'      => [],
+                    'description' => 'Collage frames: active categories (newest first), each with up to 5 preview frames (first 2 free, then paid), each frame carrying url, type, image_input_count and thumbnail URLs.',
+                ],
+                [
+                    'no'          => 5,
+                    'title'       => 'Get Frame By Category Id (Collage)',
+                    'method'      => 'POST',
+                    'url'         => $base . '/v1/get_frame_by_category_id',
+                    'params'      => [
+                        ['name' => 'category_id', 'required' => true],
+                    ],
+                    'description' => 'Collage frames: all frames of the given active category, each with url, url_full_url, type (free/pro), image_input_count, and frame_thumbnail URLs.',
+                ],
             ];
         } else {
             $endpoints = [
