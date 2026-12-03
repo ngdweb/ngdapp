@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\Ngd001FrameApiController;
 use App\Http\Controllers\Api\Ngd001MilestoneFrameApiController;
 use App\Http\Controllers\Api\Ngd002FrameApiController;
+use App\Http\Controllers\Api\Ngd002GreetingApiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +22,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('ngd002')->middleware(['auth.apitoken'])->group(function () {
     Route::get('/v1/getCategory', [Ngd002FrameApiController::class, 'getCategory']);
     Route::post('/v1/getFramesByCategoryId', [Ngd002FrameApiController::class, 'getFramesByCategoryId']);
+    Route::get('/v1/getGreetings', [Ngd002GreetingApiController::class, 'getGreetings']);
 });
 
 Route::prefix('{app}')->middleware(['app.route', 'auth.apitoken'])->group(function () {

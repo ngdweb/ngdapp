@@ -247,6 +247,9 @@
                 <a class="nav-link {{ request()->routeIs('ngd002.frames.*') ? 'active' : '' }}" href="{{ route('ngd002.frames.index') }}" title="NGD002 Frames">
                     <i class="bi bi-images"></i> <span class="label">Frames</span>
                 </a>
+                <a class="nav-link {{ request()->routeIs('ngd002.greetings.*') ? 'active' : '' }}" href="{{ route('ngd002.greetings.index') }}" title="NGD002 Greetings">
+                    <i class="bi bi-card-image"></i> <span class="label">Greetings</span>
+                </a>
             @endif
             <span class="nav-section">API</span>
             <a class="nav-link {{ request()->routeIs('api-docs') ? 'active' : '' }}" href="{{ route('api-docs') }}" title="API URL">

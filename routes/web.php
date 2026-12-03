@@ -9,6 +9,7 @@ use App\Http\Controllers\Ngd001FrameController;
 use App\Http\Controllers\Ngd001MilestoneFrameController;
 use App\Http\Controllers\Ngd002FrameCategoryController;
 use App\Http\Controllers\Ngd002FrameController;
+use App\Http\Controllers\Ngd002GreetingController;
 use App\Http\Controllers\SecureMediaController;
 use Illuminate\Support\Facades\Route;
 
@@ -108,6 +109,16 @@ Route::middleware(['auth', 'app.context', 'protect.media'])->group(function () {
         Route::get('/{id}/edit', [Ngd002FrameController::class, 'edit'])->name('edit');
         Route::put('/{id}', [Ngd002FrameController::class, 'update'])->name('update');
         Route::delete('/{id}', [Ngd002FrameController::class, 'destroy'])->name('destroy');
+    });
+
+    // NGD002 Greetings (flat webp gallery)
+    Route::prefix('ngd002/greetings')->name('ngd002.greetings.')->middleware('app.module:ngd002')->group(function () {
+        Route::get('/', [Ngd002GreetingController::class, 'index'])->name('index');
+        Route::post('/', [Ngd002GreetingController::class, 'store'])->name('store');
+        Route::post('/order', [Ngd002GreetingController::class, 'updateOrder'])->name('order');
+        Route::post('/{id}', [Ngd002GreetingController::class, 'update'])->name('update');
+        Route::post('/{id}/toggle-status', [Ngd002GreetingController::class, 'toggleStatus'])->name('toggle-status');
+        Route::delete('/{id}', [Ngd002GreetingController::class, 'destroy'])->name('destroy');
     });
 
     // API documentation

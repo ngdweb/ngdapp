@@ -33,6 +33,14 @@ class ApiDocController extends Controller
                     ],
                     'description' => 'Returns the category\'s shown frames in descending order, each with a thumbnail URL, the paid/free flag, and either a zip URL (has_zip = 1, front/back blank) or front &amp; back image URLs (has_zip = 0, zip blank).',
                 ],
+                [
+                    'no'          => 3,
+                    'title'       => 'Get Greetings',
+                    'method'      => 'GET',
+                    'url'         => $base . '/v1/getGreetings',
+                    'params'      => [],
+                    'description' => 'Returns every shown greeting image (webp), newest / last-edited first, each with its full image URL.',
+                ],
             ];
         } else {
             $endpoints = [
