@@ -284,6 +284,7 @@
                 @php
                     $framesOpen  = request()->routeIs('ngd002.frame-categories.*') || request()->routeIs('ngd002.frames.*');
                     $collageOpen = request()->routeIs('ngd002.collage-frame-categories.*') || request()->routeIs('ngd002.collage-frames.*');
+                    $videoOpen   = request()->routeIs('ngd002.video-template-categories.*') || request()->routeIs('ngd002.video-templates.*');
                 @endphp
 
                 {{-- Frame module (dropdown) --}}
@@ -319,6 +320,22 @@
                         </a>
                         <a class="nav-sublink {{ request()->routeIs('ngd002.collage-frames.*') ? 'active' : '' }}" href="{{ route('ngd002.collage-frames.index') }}" title="Collage Frames">
                             <i class="bi bi-grid-3x3-gap"></i> <span class="label">Frames</span>
+                        </a>
+                    </div>
+                </div>
+
+                {{-- Video Template module (dropdown) --}}
+                <div class="nav-group {{ $videoOpen ? 'open' : '' }}">
+                    <button type="button" class="nav-group-toggle" title="Video Template Module">
+                        <i class="bi bi-camera-reels-fill"></i> <span class="label">Video Module</span>
+                        <i class="bi bi-chevron-right chev"></i>
+                    </button>
+                    <div class="nav-group-menu">
+                        <a class="nav-sublink {{ request()->routeIs('ngd002.video-template-categories.*') ? 'active' : '' }}" href="{{ route('ngd002.video-template-categories.index') }}" title="Video Template Categories">
+                            <i class="bi bi-collection-play"></i> <span class="label">Categories</span>
+                        </a>
+                        <a class="nav-sublink {{ request()->routeIs('ngd002.video-templates.*') ? 'active' : '' }}" href="{{ route('ngd002.video-templates.index') }}" title="Video Templates">
+                            <i class="bi bi-film"></i> <span class="label">Templates</span>
                         </a>
                     </div>
                 </div>

@@ -12,6 +12,8 @@ use App\Http\Controllers\Ngd002CollageFrameCategoryController;
 use App\Http\Controllers\Ngd002CollageFrameController;
 use App\Http\Controllers\Ngd002FrameController;
 use App\Http\Controllers\Ngd002GreetingController;
+use App\Http\Controllers\Ngd002VideoTemplateCategoryController;
+use App\Http\Controllers\Ngd002VideoTemplateController;
 use App\Http\Controllers\SecureMediaController;
 use Illuminate\Support\Facades\Route;
 
@@ -143,6 +145,25 @@ Route::middleware(['auth', 'app.context', 'protect.media'])->group(function () {
         Route::post('/{id}', [Ngd002GreetingController::class, 'update'])->name('update');
         Route::post('/{id}/toggle-status', [Ngd002GreetingController::class, 'toggleStatus'])->name('toggle-status');
         Route::delete('/{id}', [Ngd002GreetingController::class, 'destroy'])->name('destroy');
+    });
+
+    // NGD002 Video Template Categories
+    Route::prefix('ngd002/video-template-categories')->name('ngd002.video-template-categories.')->middleware('app.module:ngd002')->group(function () {
+        Route::get('/', [Ngd002VideoTemplateCategoryController::class, 'index'])->name('index');
+        Route::post('/order', [Ngd002VideoTemplateCategoryController::class, 'updateOrder'])->name('order');
+        Route::post('/', [Ngd002VideoTemplateCategoryController::class, 'store'])->name('store');
+        Route::put('/{id}', [Ngd002VideoTemplateCategoryController::class, 'update'])->name('update');
+        Route::delete('/{id}', [Ngd002VideoTemplateCategoryController::class, 'destroy'])->name('destroy');
+        Route::post('/{id}/toggle-status', [Ngd002VideoTemplateCategoryController::class, 'toggleStatus'])->name('toggle-status');
+    });
+
+    // NGD002 Video Templates (flat: zip, thumbnail, paid, preview_video)
+    Route::prefix('ngd002/video-templates')->name('ngd002.video-templates.')->middleware('app.module:ngd002')->group(function () {
+        Route::get('/', [Ngd002VideoTemplateController::class, 'index'])->name('index');
+        Route::post('/', [Ngd002VideoTemplateController::class, 'store'])->name('store');
+        Route::post('/order', [Ngd002VideoTemplateController::class, 'updateOrder'])->name('order');
+        Route::put('/{id}', [Ngd002VideoTemplateController::class, 'update'])->name('update');
+        Route::delete('/{id}', [Ngd002VideoTemplateController::class, 'destroy'])->name('destroy');
     });
 
     // API documentation

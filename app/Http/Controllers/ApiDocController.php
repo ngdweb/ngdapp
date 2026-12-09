@@ -59,6 +59,24 @@ class ApiDocController extends Controller
                     ],
                     'description' => 'Collage frames: all frames of the given active category, each with url, url_full_url, type (free/pro), image_input_count, and frame_thumbnail URLs.',
                 ],
+                [
+                    'no'          => 6,
+                    'title'       => 'Get Video Category',
+                    'method'      => 'GET',
+                    'url'         => $base . '/v1/getVideoCategory',
+                    'params'      => [],
+                    'description' => 'Video templates: every active category in descending (newest-first) order, each with id, name, thumbnail_full_url and its related templates (newest / last-edited first) — each template carrying the paid flag and thumbnail_full_url, zip_full_url and preview_video_full_url.',
+                ],
+                [
+                    'no'          => 7,
+                    'title'       => 'Get Video Templates By Category Id',
+                    'method'      => 'POST',
+                    'url'         => $base . '/v1/getVideoTemplatesByCategoryId',
+                    'params'      => [
+                        ['name' => 'category_id', 'required' => true],
+                    ],
+                    'description' => 'Video templates: all templates of the given active category, newest / last-edited first, each with id, paid flag and thumbnail_full_url, zip_full_url and preview_video_full_url.',
+                ],
             ];
         } else {
             $endpoints = [
